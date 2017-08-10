@@ -1,5 +1,4 @@
-Welcome to the IR-Queue-HP-SM wiki!
-IR Management
+# IR Management
 
 IR processing is influenced by many factors , first of all it’d depend on wakeup interval of IR process since you have added ir_asynchronous: 1 to sm.ini so that instead of every session directly updating IRindexes as data is updated, the IR index changes are logged to an internal table (irqueue), and a background process performs all the IR index updates separately.
 Also, DB server performance plays crucial role at this point of time apart from this we also need to understand CPU & memory utilization of SM server.
@@ -16,15 +15,15 @@ To determine which terms should be added to the stop words file, run the vrir co
  
 Any term that occurs more than 10,000 times should be added to the stop words files. The IR system does not function reliably with terms that occur >65,000 times.
  
-D:\HP\Service Manager 9.30.511\Server\RUN>sm -util
+**D:\HP\Service Manager 9.30.511\Server\RUN>sm -util**
 
- add: add        cls: close      cnt: count
- del: delete     dis: display    fnd: find
- get: get        nxt: next       opn: open
- pat: patch      prv: previous   qbe: qbe
- reg: ir regen   rst: reset
- rmv: remove     upd: update    vrir: verify IR
-x: EXIT
+ **add: add        cls: close      cnt: count**
+ **del: delete     dis: display    fnd: find**
+ **get: get        nxt: next       opn: open**
+ **pat: patch      prv: previous   qbe: qbe**
+ **reg: ir regen   rst: reset**
+ **rmv: remove     upd: update    vrir: verify IR**
+**x: EXIT**
  
 Enter your choice: vrir
  
@@ -33,17 +32,17 @@ Validate an IR file
  
 Enter fully qualified name for the IR file: ir.probsummary
  
-IR validation succeeded.  See log for details
+**IR validation succeeded.  See log for details**
  
  
-add: add        cls: close      cnt: count
-del: delete     dis: display    fnd: find
-get: get        nxt: next       opn: open
-pat: patch      prv: previous   qbe: qbe
-reg: ir regen   rst: reset
-rmv: remove     upd: update    vrir: verify IR
+**add: add        cls: close      cnt: count**
+**del: delete     dis: display    fnd: find**
+**get: get        nxt: next       opn: open**
+**pat: patch      prv: previous   qbe: qbe**
+**reg: ir regen   rst: reset**
+**rmv: remove     upd: update    vrir: verify IR**
  
-x: EXIT
+**x: EXIT**
  
 You can filter the stop words to be added in english.stp from the log file generated to further tune performance.
  
@@ -74,64 +73,64 @@ Please back up your production database and restore it on test environment and N
  
 Example command to regen ir.probsummary
  
-D:\HP\Service Manager \Server\RUN>sm -util
+**D:\HP\Service Manager \Server\RUN>sm -util**
 
- add: add        cls: close      cnt: count
- del: delete     dis: display    fnd: find
- get: get        nxt: next       opn: open
- pat: patch      prv: previous   qbe: qbe
- reg: ir regen   rst: reset
- rmv: remove     upd: update    vrir: verify IR
-x: EXIT
+ **add: add        cls: close      cnt: count**
+ **del: delete     dis: display    fnd: find**
+ **get: get        nxt: next       opn: open**
+ **pat: patch      prv: previous   qbe: qbe**
+ **reg: ir regen   rst: reset**
+ **rmv: remove     upd: update    vrir: verify IR**
+**x: EXIT**
  
 Enter your choice: reg
  
 Regen the IR indexes in a file
  
-Enter file name: probsummary
-dbRegen() for file 'probsummary' completed successfully.
+**Enter file name: probsummary**
+**dbRegen() for file 'probsummary' completed successfully.**
  
-add: add        cls: close      cnt: count
-del: delete     dis: display    fnd: find
-get: get        nxt: next       opn: open
-pat: patch      prv: previous   qbe: qbe
-reg: ir regen   rst: reset
-rmv: remove     upd: update    vrir: verify IR
+**add: add        cls: close      cnt: count**
+**del: delete     dis: display    fnd: find**
+**get: get        nxt: next       opn: open**
+**pat: patch      prv: previous   qbe: qbe**
+**reg: ir regen   rst: reset**
+**rmv: remove     upd: update    vrir: verify IR**
  
-x: EXIT
-Example command to regen ir.rootcause
+**x: EXIT**
+**Example command to regen ir.rootcause**
  
-D:\HP\Service Manager\Server\RUN>sm -util
+**D:\HP\Service Manager\Server\RUN>sm -util**
 
- add: add        cls: close      cnt: count
- del: delete     dis: display    fnd: find
- get: get        nxt: next       opn: open
- pat: patch      prv: previous   qbe: qbe
- reg: ir regen   rst: reset
- rmv: remove     upd: update    vrir: verify IR
-x: EXIT
+ **add: add        cls: close      cnt: count**
+ **del: delete     dis: display    fnd: find**
+ **get: get        nxt: next       opn: open**
+ **pat: patch      prv: previous   qbe: qbe**
+ **reg: ir regen   rst: reset**
+ **rmv: remove     upd: update    vrir: verify IR**
+**x: EXIT**
  
-Enter your choice: reg
+**Enter your choice: reg**
  
-Regen the IR indexes in a file
+**Regen the IR indexes in a file**
  
-Enter file name: rootcause
-dbRegen() for file 'rootcause' completed successfully.
+**Enter file name: rootcause**
+**dbRegen() for file 'rootcause' completed successfully.**
  
-add: add        cls: close      cnt: count
-del: delete     dis: display    fnd: find
-get: get        nxt: next       opn: open
-pat: patch      prv: previous   qbe: qbe
-reg: ir regen   rst: reset
-rmv: remove     upd: update    vrir: verify IR
+**add: add        cls: close      cnt: count**
+**del: delete     dis: display    fnd: find**
+**get: get        nxt: next       opn: open**
+**pat: patch      prv: previous   qbe: qbe**
+**reg: ir regen   rst: reset**
+**rmv: remove     upd: update    vrir: verify IR**
  
-x: EXIT
-The IR regen does multiple steps:
+**x: EXIT**
+**The IR regen does multiple steps:**
  
-1)       Delete the old index à That’ll empty the scirexpert file for the regenned file
-2)       Write a new header for the new index à that’ll write (apparently) 13 records into scirexpert for the new index
-3)       build the new index in private memory à That’ll write nothing to the scirexpert file
-4)       Apply the index to the database -> that’ll write all the necessary records to scirexpert
+**1)       Delete the old index à That’ll empty the scirexpert file for the regenned file**
+**2)       Write a new header for the new index à that’ll write (apparently) 13 records into scirexpert for the new index**
+**3)       build the new index in private memory à That’ll write nothing to the scirexpert file**
+**4)       Apply the index to the database -> that’ll write all the necessary records to scirexpert**
  
  
 Using and maintaining the stop words list is highly recommended to make sure that IR queries and regens are most efficient.
@@ -212,8 +211,8 @@ Output the indexed tokens to the sc.log/sm.log .
 The log will contain the name of the token, the frequency used, and other relevant information.  Any tokens that the customer does not want indexed need to be added to the *.stp files.  After significantly expanding the *.stp files, a regen can be performed again to determine if the regen time meets satisfactory results.  If not, consider further expanding the *.stp files by repeating steps D) and E).
  
  
-An additional action that can be performed is:Part of the delay of performing the IR regen may be related to transaction times with the Oracle database.  Because all IR records are stored in the scirexpert table, all tables with IR Keys will contain records in the scirexpert table.  As a result the scirexpert table in oracle will become very large.  Moving to the old stype of maintaining IR file will separate each file into its own ir.XXXXX physical file.  As a result each IR index will be maintained separately, and may prove to be faster than storing the data on Oracle.
-This can be done via the sm.ini parameter
+**An additional action that can be performed is:Part of the delay of performing the IR regen may be related to transaction times with the Oracle database.  Because all IR records are stored in the scirexpert table, all tables with IR Keys will contain records in the scirexpert table.  As a result the scirexpert table in oracle will become very large.  Moving to the old stype of maintaining IR file will separate each file into its own ir.XXXXX physical file.  As a result each IR index will be maintained separately, and may prove to be faster than storing the data on Oracle.**
+**This can be done via the sm.ini parameter**
  
-Service Manager: sm.ini: ir_external_files:1
+**Service Manager: sm.ini: ir_external_files:1**
 
